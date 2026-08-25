@@ -1,127 +1,167 @@
-# ✈️ TripMate AI — A Multi-Agent Travel Planner with LangGraph
+✈️ TravelGenie AI — Intelligent Multi-Agent Travel Planning System
 
-An open-source AI travel planner that turns a natural-language trip request into a practical travel plan with flight suggestions, hotel ideas, and a day-by-day itinerary. The project uses a multi-agent workflow built with LangGraph, LangChain, and FastAPI.
+TravelGenie AI is an end-to-end AI travel planning application that converts a user's natural-language travel requirements into a personalized travel plan. It uses multiple specialized AI agents to research flights, find suitable hotels, create day-by-day itineraries, and generate a final travel response.
 
-## Why this project?
+The system is built using LangGraph, LangChain, FastAPI, Groq LLMs, PostgreSQL, Tavily, and AviationStack.
 
-Planning a trip usually means jumping between multiple websites, tools, and spreadsheets. This project brings that flow into one experience by combining:
+🎯 Project Overview
 
-- a flight-search agent,
-- a hotel-research agent,
-- an itinerary-planning agent, and
-- a final response agent,
+Planning a trip often requires searching across multiple platforms for flights, hotels, destinations, and activities.
 
-all coordinated through a LangGraph workflow.
+TravelGenie AI brings these tasks together into a single AI-powered workflow.
 
-## Features
+The user simply provides a request such as:
 
-- ✈️ Flight research using AviationStack
-- 🏨 Hotel suggestions using Tavily search
-- 🧠 Multi-agent orchestration with LangGraph
-- 📝 Structured travel itinerary generation
-- 🌐 FastAPI backend with a simple web interface
-- 💾 Conversation state persistence using PostgreSQL
-- ⚡ LLM-powered responses with Groq
+"Plan a 5-day trip to Dubai for two people with a budget of $1,500."
 
-## Tech Stack
+The system automatically processes the request through multiple specialized agents and generates a structured travel plan.
 
-- Python 3.10+
-- FastAPI
-- Jinja2 + HTML/CSS/JavaScript frontend
-- LangGraph
-- LangChain
-- Groq LLMs
-- PostgreSQL
-- Tavily API
-- AviationStack API
+🤖 Multi-Agent Architecture
 
-## Project Structure
+The system consists of four specialized agents:
 
-```text
-.
-├── app.py                # FastAPI app entry point
-├── backend.py            # LangGraph travel workflow
-├── requirements.txt      # Python dependencies
-├── static/               # Static frontend assets
-├── templates/            # HTML templates
-└── tools/                # Flight and web search integrations
-```
+✈️ Flight Agent — searches and analyzes flight information.
+🏨 Hotel Agent — researches accommodation options.
+🗺️ Itinerary Agent — creates a practical day-by-day travel itinerary.
+🧠 Response Agent — combines the information and generates the final response.
 
-## Prerequisites
+These agents are coordinated through a LangGraph workflow, allowing information to move between different stages of the planning process.
 
-Before running the project locally, make sure you have:
+🚀 Key Features
+✈️ Real-time flight information using AviationStack
+🏨 Hotel and destination research using Tavily
+🤖 Multi-agent orchestration using LangGraph
+🧠 LLM-powered reasoning using Groq
+📝 Personalized day-by-day itinerary generation
+🌐 FastAPI backend
+💻 Web-based user interface
+💾 PostgreSQL-based conversation state persistence
+🔄 Structured workflow for travel planning
+🛠️ Technology Stack
 
-- Python 3.10 or newer installed
-- PostgreSQL running and accessible
-- API keys for:
-  - Groq
-  - Tavily
-  - AviationStack
+Programming & Backend
 
-## Environment Variables
+Python
+FastAPI
+Jinja2
+HTML/CSS/JavaScript
 
-Create a .env file in the project root with the following variables:
+AI & LLM
 
-```env
+LangGraph
+LangChain
+Groq LLMs
+
+Database
+
+PostgreSQL
+
+External APIs
+
+AviationStack
+Tavily
+🔄 How the System Works
+
+User Request
+
+↓
+
+Travel Request Analysis
+
+↓
+
+Flight Agent → Flight information
+
+↓
+
+Hotel Agent → Accommodation research
+
+↓
+
+Itinerary Agent → Day-by-day plan
+
+↓
+
+Response Agent
+
+↓
+
+Final Personalized Travel Plan
+
+📌 Example
+
+A user can enter:
+
+"Plan a 3-day trip to Tokyo with a budget of $1,200."
+
+TravelGenie AI processes the request and provides:
+
+✈️ Flight suggestions
+🏨 Hotel recommendations
+📅 3-day itinerary
+💰 Budget-conscious suggestions
+📍 Recommended activities and places
+📂 Project Structure
+TravelGenie-AI/
+│
+├── app.py                 # FastAPI application
+├── backend.py             # Multi-agent LangGraph workflow
+├── requirements.txt       # Project dependencies
+│
+├── static/                # Frontend assets
+├── templates/             # HTML templates
+│
+└── tools/
+    ├── flight_search.py   # Flight search integration
+    └── web_search.py      # Web research integration
+⚙️ Environment Configuration
+
+Create a .env file containing the required API credentials:
+
 DATABASE_URL=postgresql://user:password@localhost:5432/travel_db
 GROQ_API_KEY=your_groq_api_key
 AVIATIONSTACK_API_KEY=your_aviationstack_api_key
 TAVILY_API_KEY=your_tavily_api_key
 DEFAULT_ORIGIN_IATA=DAC
-```
+▶️ Running the Project
 
-## Installation
+Create a virtual environment:
 
-```bash
 python -m venv .venv
-source .venv/bin/activate   # On Windows: .venv\Scripts\activate
+
+Activate it:
+
+# Linux / macOS
+source .venv/bin/activate
+
+# Windows
+.venv\Scripts\activate
+
+Install dependencies:
+
 pip install -r requirements.txt
-```
 
-## Running the App
+Start the application:
 
-Start the FastAPI server:
-
-```bash
 python app.py
-```
 
-Then open your browser at:
+The application can then be accessed through the local web interface.
 
-```text
-http://127.0.0.1:8000/
-```
+🔌 API
+Health Check
+GET /health
+Generate Travel Plan
+POST /api/travel
 
-## API Endpoints
+Example:
 
-- GET /health - Health check
-- POST /api/travel - Submit a travel request
+{
+  "message": "Plan a 3-day trip to Tokyo with a budget of $1200"
+}
+💡 What I Built
 
-Example request:
+The main focus of this project was to build a real-world multi-agent AI application rather than a simple chatbot.
 
-```bash
-curl -X POST http://127.0.0.1:8000/api/travel \
-  -H "Content-Type: application/json" \
-  -d '{"message":"Plan a 3-day trip to Tokyo with a budget of $1200"}'
-```
+It demonstrates how multiple specialized AI agents can collaborate, use external tools and APIs, maintain conversation state, and combine their outputs into a useful end-to-end application.
 
-## How the Workflow Works
-
-1. The user submits a travel request.
-2. The flight agent gathers flight-related information.
-3. The hotel agent searches for accommodation suggestions.
-4. The itinerary agent creates a practical travel plan.
-5. The final agent formats the result into a polished response.
-
-## Contributing
-
-Contributions are welcome. If you want to improve the app, add new travel features, or fix issues:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Open a pull request
-
-## Acknowledgments
-
-This project is built with the help of modern LLM tooling and travel APIs, and it is intended as a practical example of combining LangGraph agents with real-world applications.
+This project also gave me hands-on experience with LangGraph agent orchestration, LLM integration, API/tool calling, FastAPI backend development, and persistent state management.
